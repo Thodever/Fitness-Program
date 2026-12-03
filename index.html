@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remise en forme — Mon programme</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>🏋️ Remise en forme</h1>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="filters" role="tablist">
+        <button class="filter active" data-filter="upcoming">À venir</button>
+        <button class="filter" data-filter="today">Aujourd'hui</button>
+        <button class="filter" data-filter="done">Terminées</button>
+        <button class="filter" data-filter="all">Toutes</button>
+      </div>
+      <button class="btn primary" id="btn-new-session">+ Nouvelle séance</button>
+    </section>
+
+    <section id="session-list" class="session-list" aria-live="polite"></section>
+
+    <p class="empty" id="empty-msg" hidden>Aucune séance à afficher. Cliquez sur « + Nouvelle séance » pour commencer.</p>
+  </main>
+
+  <dialog id="session-dialog" class="dialog">
+    <form id="session-form" method="dialog">
+      <h2 id="dialog-title">Nouvelle séance</h2>
+
+      <label>
+        Nom de la séance
+        <input type="text" id="f-name" placeholder="Ex. Haut du corps" required maxlength="80" />
+      </label>
+
+      <div class="row">
+        <label>
+          Date
+          <input type="date" id="f-date" required />
+        </label>
+        <label>
+          Heure
+          <input type="time" id="f-time" />
+        </label>
+      </div>
+
+      <label>
+        Notes (optionnel)
+        <textarea id="f-notes" rows="2" maxlength="300" placeholder="Objectifs, ressenti, matériel…"></textarea>
+      </label>
+
+      <fieldset class="exercises-block">
+        <legend>Exercices</legend>
+        <div id="exercise-rows"></div>
+        <button type="button" class="btn subtle" id="btn-add-exercise">+ Ajouter un exercice</button>
+      </fieldset>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="btn-cancel">Annuler</button>
+        <button type="submit" class="btn primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
