@@ -5,7 +5,8 @@ Application web simple pour planifier vos séances de remise en forme : créez d
 ## Fonctionnalités
 
 - Créer, modifier et supprimer des séances (nom, date, heure, notes)
-- Ajouter des exercices avec séries et répétitions
+- Bibliothèque d'exercices proposés (19 exercices par groupe musculaire) avec description courte
+- Pour chaque exercice : charge à renseigner (kg ou texte libre), nombre de séries et de répétitions
 - Marquer une séance comme terminée (et revenir en arrière)
 - Filtres : à venir, aujourd'hui, terminées, toutes
 - Statistiques : séances à venir, terminées et volume total de répétitions
@@ -26,7 +27,7 @@ Puis ouvrez http://localhost:8000.
 ```
 index.html   — page principale et fenêtre de création de séance
 styles.css   — styles (thème clair, responsive)
-app.js       — logique : stockage localStorage, filtres, rendu, formulaire
+app.js       — logique : bibliothèque d'exercices, stockage localStorage, filtres, rendu, formulaire
 ```
 
 ## Données
